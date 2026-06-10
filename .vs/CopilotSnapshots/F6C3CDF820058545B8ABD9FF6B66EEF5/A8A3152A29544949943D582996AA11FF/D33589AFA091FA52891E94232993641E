@@ -1,0 +1,12 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Kolekcje.Models
+{
+    internal class Collection
+    {
+        public string CollectionName { get; set; }
+        public List<string> Items { get; set; } = new List<string>();
+    }
+}

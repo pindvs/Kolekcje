@@ -1,0 +1,7 @@
+﻿namespace Kolekcje.Models
+{
+    public class CollectionItem
+    {
+        public string ItemValue { get; set; } = "";
+    }
+}

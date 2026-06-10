@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Kolekcje.MainPage">
+
+    <Grid Padding="20" ColumnDefinitions="250, *">
+        <VerticalStackLayout Grid.Column="0" Spacing="10">
+            <Label Text="Your Collections:" FontAttributes="Bold" FontSize="18"/>
+            <ListView x:Name="LvCollections" HeightRequest="200" ItemSelected="LvCollections_ItemSelected">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextCell Text="{Binding CollectionName}"/>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <Entry x:Name="EntNewCollection" Placeholder="New collection name"/>
+            <Button Text="Add Collection" Clicked="BtnAddCollection_Clicked"/>
+            <Button x:Name="BtnEdit" Text="View Items" Clicked="BtnEdit_Clicked" IsEnabled="False"/>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center">
+            <Label Text="Select a collection to manage its items" FontSize="16"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

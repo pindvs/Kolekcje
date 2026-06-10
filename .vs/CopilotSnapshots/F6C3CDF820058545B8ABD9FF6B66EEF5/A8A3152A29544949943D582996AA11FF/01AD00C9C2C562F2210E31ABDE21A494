@@ -1,0 +1,63 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using Kolekcje.Models;
+using Kolekcje.Views;
+
+namespace Kolekcje
+{
+    public partial class MainPage : ContentPage
+    {
+        public List<Collection> CollectionList { get; set; } = new List<Collection>();
+        private Collection selectedCollection;
+
+        public MainPage()
+        {
+            InitializeComponent();
+
+            Debug.WriteLine($"[APP DATA PATH] {FileSystem.AppDataDirectory}");
+            Console.WriteLine($"[APP DATA PATH] {FileSystem.AppDataDirectory}");
+
+            CollectionList = CollectionStorage.LoadCollections();
+            RefreshCollections();
+        }
+
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            RefreshCollections();
+        }
+
+        private void RefreshCollections()
+        {
+            LvCollections.ItemsSource = null;
+            LvCollections.ItemsSource = CollectionList;
+            BtnEdit.IsEnabled = selectedCollection != null;
+        }
+
+        private void LvCollections_ItemSelected(object sender, SelectedItemChangedEventArgs e)
+        {
+            selectedCollection = e.SelectedItem as Collection;
+            BtnEdit.IsEnabled = selectedCollection != null;
+        }
+
+        private void BtnAddCollection_Clicked(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(EntNewCollection.Text))
+            {
+                CollectionList.Add(new Collection { CollectionName = EntNewCollection.Text.Trim() });
+                EntNewCollection.Text = string.Empty;
+                CollectionStorage.SaveCollections(CollectionList);
+                RefreshCollections();
+            }
+        }
+
+        private async void BtnEdit_Clicked(object sender, EventArgs e)
+        {
+            if (selectedCollection != null)
+            {
+                await Navigation.PushAsync(new EditPage(selectedCollection));
+            }
+        }
+    }
+}

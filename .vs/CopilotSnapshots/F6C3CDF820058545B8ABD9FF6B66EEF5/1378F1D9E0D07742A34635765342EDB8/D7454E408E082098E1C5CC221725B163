@@ -1,0 +1,71 @@
+﻿using System;
+using System.Collections.Generic;
+using Kolekcje.Models;
+
+namespace Kolekcje.Views
+{
+    public partial class EditPage : ContentPage
+    {
+        private List<Collection> collectionList;
+        private Collection collection;
+        private CollectionItem selectedItem;
+
+        public EditPage(List<Collection> collectionList, Collection collection)
+        {
+            InitializeComponent();
+
+            this.collectionList = collectionList;
+            this.collection = collection;
+            LabelCollectionName.Text = collection.CollectionName;
+            RefreshItems();
+        }
+
+        private void RefreshItems()
+        {
+            CollectionViewItems.ItemsSource = null;
+            CollectionViewItems.ItemsSource = collection.Items;
+        }
+
+        private void CollectionViewItems_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            selectedItem = e.CurrentSelection.FirstOrDefault() as CollectionItem;
+            if (selectedItem != null)
+            {
+                EntryUpdateItem.Text = selectedItem.ItemValue;
+            }
+        }
+
+        private void ButtonAddItem_Clicked(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(EntryNewItem.Text))
+            {
+                collection.Items.Add(new CollectionItem { ItemValue = EntryNewItem.Text.Trim() });
+                EntryNewItem.Text = string.Empty;
+                CollectionStorage.SaveCollections(collectionList);
+                RefreshItems();
+            }
+        }
+
+        private void ButtonUpdateItem_Clicked(object sender, EventArgs e)
+        {
+            if (selectedItem != null)
+            {
+                selectedItem.ItemValue = EntryUpdateItem.Text;
+                CollectionStorage.SaveCollections(collectionList);
+                RefreshItems();
+            }
+        }
+
+        private void ButtonDeleteItem_Clicked(object sender, EventArgs e)
+        {
+            if (selectedItem != null)
+            {
+                collection.Items.Remove(selectedItem);
+                CollectionStorage.SaveCollections(collectionList);
+                selectedItem = null;
+                EntryUpdateItem.Text = string.Empty;
+                RefreshItems();
+            }
+        }
+    }
+}

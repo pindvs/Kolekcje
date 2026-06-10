@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using Kolekcje.Models;
+
+namespace Kolekcje.Views
+{
+    public partial class EditPage : ContentPage
+    {
+        private readonly List<Collection> collectionList;
+        private readonly Collection collection;
+        private CollectionItem selectedItem;
+
+        public EditPage(List<Collection> collectionList, Collection collection)
+        {
+            InitializeComponent();
+
+            this.collectionList = collectionList;
+            this.collection = collection;
+            LblCollectionName.Text = collection.CollectionName;
+            RefreshItems();
+        }
+
+        private void RefreshItems()
+        {
+            LvItems.ItemsSource = null;
+            LvItems.ItemsSource = collection.Items;
+        }
+
+        private void LvItems_ItemSelected(object sender, SelectedItemChangedEventArgs e)
+        {
+            selectedItem = e.SelectedItem as CollectionItem;
+            if (selectedItem != null)
+            {
+                EntItem.Text = selectedItem.ItemValue;
+            }
+        }
+
+        private void BtnUpdateItem_Clicked(object sender, EventArgs e)
+        {
+            if (selectedItem != null)
+            {
+                selectedItem.ItemValue = EntItem.Text;
+                CollectionStorage.SaveCollections(collectionList);
+                RefreshItems();
+            }
+        }
+    }
+}
